@@ -1,0 +1,4 @@
+training_games,evaluation_games,mean_score
+100,20,20.0
+200,20,21.0
+300,20,21.0
