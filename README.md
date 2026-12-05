@@ -7,7 +7,9 @@ MSBA Optimization 2. We train RL agents to play Pong and Breakout, then write a 
 | Path | What it is |
 | --- | --- |
 | `rl_shared.ipynb` | Shared setup every part starts from: environments, seeds, preprocessing, training log, weight download, 200-game evaluation. Copy it and rename the copy for your part. |
-| `pong_full.ipynb` | Part 1: Pong DQN trained until it wins |
+| `pong_combined.ipynb` (+ `.html`) | **Pong submission notebook**: shared setup, Part 1, Part 2, and the results charts in one file that runs as-is for the grader |
+| `pong_full.ipynb` | Part 1 working notebook: Pong DQN trained until it wins |
+| `pong_5k.ipynb` | Part 2 working notebook (Colab run; superseded by `pong_combined.ipynb`, which does not run off Colab) |
 | `models/<agent>.weights.h5` | Final trained weights for each agent |
 | `results/<agent>_*.csv`, `_meta.json` | Training log, 200-game evaluation scores, hyperparameters and training time |
 | `notes/<agent>_writeup.md` | What each part tried, what worked, and the code chunks for the report |
@@ -18,7 +20,7 @@ MSBA Optimization 2. We train RL agents to play Pong and Breakout, then write a 
 | Part | Agent | Notebook | Result |
 | --- | --- | --- | --- |
 | 1. Pong, train until it wins | `pong_full` | `pong_full.ipynb` | **+21.00** average over 200 games (won all 200, 21–0) after 205 training games, 45 min on a laptop CPU |
-| 2. Pong, 5,000-game cap | `pong_5k` | — | not started |
+| 2. Pong, 5,000-game cap | `pong_5k` | `pong_combined.ipynb` | **+21.00** average over 200 games, using the checkpoint saved after 300 training games (390 played), 9.1 h on a Colab CPU |
 | 3. Breakout | `breakout` | — | not started |
 | 4. Report | — | — | not started |
 
@@ -28,7 +30,7 @@ MSBA Optimization 2. We train RL agents to play Pong and Breakout, then write a 
 pip install -r requirements.txt
 ```
 
-Each agent notebook has a `TRAIN` flag near the top:
+Each agent notebook has a `TRAIN` flag near the top (`TRAIN_FULL` / `TRAIN_5K` in `pong_combined.ipynb`):
 
 - `TRAIN = False` (what the grader runs): downloads the trained weights from this repo if they aren't on disk, then plays the 200 evaluation games.
 - `TRAIN = True`: trains from scratch, or resumes from the latest checkpoint in `models/checkpoints/` (git-ignored).
