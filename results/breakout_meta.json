@@ -1,0 +1,41 @@
+{
+  "agent": "breakout",
+  "training_games": 10117,
+  "training_hours": 10.001,
+  "seed": 294,
+  "hyperparameters": {
+    "gamma": 0.99,
+    "learning_rate": 0.0001,
+    "batch_size": 32,
+    "buffer_size": 100000,
+    "replay_start": 20000,
+    "train_every": 4,
+    "target_sync": 10000,
+    "eps_start": 1.0,
+    "eps_end": 0.02,
+    "eps_decay_steps": 500000,
+    "double_dqn": true,
+    "grad_clip": 10.0,
+    "checkpoint_every": 100,
+    "life_loss_done": true,
+    "clip_rewards": true,
+    "max_moves_per_game": 10000,
+    "max_moves": 2000000,
+    "max_train_hours": 10.0,
+    "actions": [
+      0,
+      2,
+      3
+    ],
+    "state_shape": [
+      82,
+      72,
+      4
+    ],
+    "frameskip": 4,
+    "sticky_actions": 0.0,
+    "total_moves": 1754489
+  },
+  "hardware": "Linux x86_64 | GPU: none",
+  "notes": "DQN: replay buffer + target network + Double DQN; auto-FIRE, life loss = done in training, rewards clipped"
+}
